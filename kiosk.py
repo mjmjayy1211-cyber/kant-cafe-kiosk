@@ -14,13 +14,15 @@ print("=== 카페 키오스크 ===")
 
 # TODO 1. for문으로 menus를 돌면서 메뉴판을 출력하세요.
 for a in menus:
-    print(a)
+    
+    print(
+f"{a["id"]}. {a["name"]} - {a["price"]}원"
+    )
 
 print("0. 결제하기")
 
 while True:
     choice = int(input("메뉴 번호: "))
-
     # TODO 2. choice가 0이면 반복문을 종료하세요.
     if choice == 0:
         break
