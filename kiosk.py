@@ -57,10 +57,9 @@ while True:
     # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
     #         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
 
-        else:
-            cart_name = a.get("name")
-            cart_price = a.get("price")
-            cart.append({"name": cart_name, "price": cart_price, "count": amount})
+        cart_name = a.get("name")
+        cart_price = a.get("price")
+        cart.append({"name": cart_name, "price": cart_price, "count": amount})
 
 
 # TODO 7. cart가 비어 있으면 "주문 내역이 없습니다."를 출력하세요.
