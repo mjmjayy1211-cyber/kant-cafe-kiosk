@@ -31,9 +31,12 @@ while True:
         break
     
     # TODO 3. for문과 if문으로 choice와 id가 같은 메뉴를 찾아 selected에 저장하세요.
+
     selected = None
 
-
+    for a in menus:
+        if choice == a["id"]:
+            selected = choice
 
     # TODO 4. 메뉴를 찾지 못했다면 "없는 메뉴입니다. 다시 선택해주세요."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요. (힌트: continue)
