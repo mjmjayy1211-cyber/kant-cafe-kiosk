@@ -75,3 +75,9 @@ for order in cart:
         print(f"{order["name"]} x {order["count"]} = {order["price"]*order["count"]}원")
         
 # TODO 8. 합계가 10,000원 이상이면 10% 할인한 뒤 결제 금액을 출력하세요.
+
+for order in cart:
+    bill += order["count"]*order["price"]
+    disc = int((0.1)*bill) 
+
+print(f"합계: {bill}\n할인: -{disc}\n결제 금액: {bill-disc}")
