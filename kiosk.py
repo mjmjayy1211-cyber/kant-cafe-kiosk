@@ -25,12 +25,12 @@ print("0. 결제하기")
 while True:
     choice = int(input("메뉴 번호: "))
 
-    # TODO 2. choice가 0이면 반복문을 종료하세요.
+# TODO 2. choice가 0이면 반복문을 종료하세요.
 
     if choice == 0:
         break
     
-    # TODO 3. for문과 if문으로 choice와 id가 같은 메뉴를 찾아 selected에 저장하세요.
+# TODO 3. for문과 if문으로 choice와 id가 같은 메뉴를 찾아 selected에 저장하세요.
 
     selected = None
 
@@ -38,30 +38,29 @@ while True:
         if choice == a["id"]:
             selected = choice
 
-    # TODO 4. 메뉴를 찾지 못했다면 "없는 메뉴입니다. 다시 선택해주세요."를 출력하고
-    #         메뉴 번호 입력으로 돌아가세요. (힌트: continue)
+# TODO 4. 메뉴를 찾지 못했다면 "없는 메뉴입니다. 다시 선택해주세요."를 출력하고
+#         메뉴 번호 입력으로 돌아가세요. (힌트: continue)
 
-    if selected is None:
+    if selected == None:
         print("없는 메뉴입니다. 다시 선택해주세요.")
         continue
-    # TODO 5. 수량을 입력받으세요.
-    #         1보다 작으면 "수량은 1개 이상이어야 합니다."를 출력하고
-    #         메뉴 번호 입력으로 돌아가세요.
 
-    while True:
-        amount = int(input("수량: "))
-        if amount < 1:
-            print("수량은 1개 이상이어야 합니다.")
-            continue
+# TODO 5. 수량을 입력받으세요.
+#         1보다 작으면 "수량은 1개 이상이어야 합니다."를 출력하고
+#         메뉴 번호 입력으로 돌아가세요.
+
+    amount = int(input("수량: "))
+    if amount < 1:
+        print("수량은 1개 이상이어야 합니다.")
+        continue
+
+# TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
+#         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
         
-    # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
-    #         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
-
-        cart_name = a.get("name")
-        cart_price = a.get("price")
-        cart.append({"name": cart_name, "price": cart_price, "count": amount})
-
-
+    cart_name = menus[selected-1]["name"]
+    cart_price = menus[selected-1]["price"]
+    cart.append({"name": cart_name, "price": cart_price, "count": amount})
+        
 # TODO 7. cart가 비어 있으면 "주문 내역이 없습니다."를 출력하세요.
 #         비어 있지 않으면 for문으로 영수증을 출력하면서 합계를 계산하세요.
 
@@ -73,7 +72,7 @@ for order in cart:
         print("주문 내역이 없습니다.")
     else:
         print(f"{order["name"]} x {order["count"]} = {order["price"]*order["count"]}원")
-        
+
 # TODO 8. 합계가 10,000원 이상이면 10% 할인한 뒤 결제 금액을 출력하세요.
 
 for order in cart:
